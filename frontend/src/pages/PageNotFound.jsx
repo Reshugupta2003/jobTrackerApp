@@ -1,10 +1,8 @@
-
 import { Link, useNavigate } from "react-router-dom";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowLeft01Icon,
   Home01Icon,
-  Search01Icon,
 } from "@hugeicons/core-free-icons";
 
 function PageNotFound() {
@@ -22,31 +20,18 @@ function PageNotFound() {
           leading-none tracking-tighter text-blue-600/10 select-none">
             404
           </h1>
-
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="bg-white shadow-xl shadow-blue-100
-            rounded-2xl p-5 border border-slate-100">
-
-              <HugeiconsIcon
-                icon={Search01Icon}
-                size={48}
-                color="#2563eb"
-                strokeWidth={1.5}
-              />
-
-            </div>
-          </div>
-
         </div>
 
         {/* Message */}
         <div className="space-y-4">
+          {/* space-y-4 : maintain a vertical gap between elements */}
 
           <span className="inline-flex items-center rounded-full
           bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-600">
             Page Not Found
           </span>
-
+ 
+          {/* sm: text-4xl, this type of styling makes consistency in size untill needed to shrink or expend it */}
           <h2 className="text-3xl sm:text-4xl font-bold
           tracking-tight text-slate-900">
             Oops! You've lost your way.
@@ -92,7 +77,6 @@ function PageNotFound() {
         <p className="mt-12 text-sm text-slate-400">
           Need help? Contact our support team.
         </p>
-
       </div>
 
     </div>
@@ -100,3 +84,14 @@ function PageNotFound() {
 }
 
 export default PageNotFound;
+
+{/*
+  1. inset-0 : set all edges to 0
+  2. inset-0: it stretches the element to cover the entire area of its parent container (top, right, bottom, left = 0).
+    * inset-x-0. Sets left: 0px and right: 0px (stretches horizontally).
+    * inset-y-0. Sets top: 0px and bottom: 0px (stretches vertically).
+  3. Transition-all duration-x : Use to animate hover, focus etc effect.
+  4. tracking-tight : making text more attractive.
+  5. flex flex-col sm:flex-row : This is good to remember while styling, convert design row to column when size is small.
+  6. hover:-translate-y-0.5 : transition 0.5 up, without negative sign 0.5 down.
+ */}

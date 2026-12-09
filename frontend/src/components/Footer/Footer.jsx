@@ -5,51 +5,46 @@ import {
   GithubIcon,
   Linkedin01Icon,
   InstagramIcon,
-  BriefcaseBusinessIcon,
 } from "@hugeicons/core-free-icons";
+import Logo from "../Logo";
 
 function Footer() {
+
+  // This is teach me whenever you need to apply same properties to multiple things, you can create an array of objects and then map through it to render the elements. This way, you can easily add or remove items without changing the structure of your code.
   const footerLinks = [
     {
-      title: "Product",
+      title: "Features",
       links: [
-        { name: "Features", path: "/#features" },
-        { name: "Dashboard", path: "/login" },
-        { name: "How it works", path: "/#how-it-works" },
+        { name: "Job Tracking", path: "/#features", isDisabled: true },
+        { name: "Resume Analyzer", path: "/login", isDisabled: true },
+        { name: "Chrome Extension", path: "/#how-it-works", isDisabled: true },
       ],
     },
     {
       title: "Company",
       links: [
-        { name: "About us", path: "/about" },
-        { name: "Contact", path: "/contact" },
-        { name: "Feedback", path: "/feedback" },
+        { name: "About us", path: "/about", isDisabled: true },
+        { name: "Contact", path: "/contact", isDisabled: true },
+        { name: "Feedback & Issue Reporting", path: "/feedback" },
       ],
     },
     {
       title: "Resources",
       links: [
-        { name: "Help Center", path: "/help" },
-        { name: "FAQs", path: "/faqs" },
-      ],
-    },
-    {
-      title: "Legal",
-      links: [
-        { name: "Privacy Policy", path: "/privacy" },
-        { name: "Terms & Conditions", path: "/terms" },
+        { name: "Help Center", path: "/help", isDisabled: true },
+        { name: "FAQs", path: "/faqs", isDisabled: true },
       ],
     },
   ];
 
   const socialLinks = [
-    { icon: GithubIcon, url: "https://github.com/" },
-    { icon: Linkedin01Icon, url: "https://linkedin.com/" },
-    { icon: InstagramIcon, url: "https://instagram.com/" },
+    { icon: GithubIcon, url: "https://github.com/Reshugupta2003"},
+    { icon: Linkedin01Icon, url: "https://www.linkedin.com/in/reshu-gupta-423030290/" },
+    { icon: InstagramIcon, url: "https://www.instagram.com/harishparley/?hl=af" },
   ];
 
   return (
-    <footer className="bg-white border-t border-slate-800 m-3">
+    <footer className="bg-white border-t border-slate-500 m-3">
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
 
@@ -59,18 +54,13 @@ function Footer() {
           {/* Brand Section */}
           <div className="lg:col-span-2">
 
+            {/* this send you to the home page */}
             <Link to="/" className="flex items-center gap-2 w-fit">
 
-              <div className="bg-blue-600 p-2 rounded-lg">
-                <HugeiconsIcon
-                  icon={BriefcaseBusinessIcon}
-                  size={23}
-                  color="#ffffff"
-                />
-              </div>
+              <Logo />
 
               <span className="text-xl font-bold text-slate-900">
-                JobTrack
+                jobTracker
               </span>
 
             </Link>
@@ -84,6 +74,7 @@ function Footer() {
             {/* Social Links */}
             <div className="flex items-center gap-4 mt-6">
 
+              {/* we will not give index in our array, it will be generated automatically and here we use "a" instead Link because we are linking to external URLs */}
               {socialLinks.map((social, index) => (
                 <a
                   key={index}
@@ -110,26 +101,31 @@ function Footer() {
               </h3>
 
               <ul className="space-y-3">
-
+                {/* First time using nested map*/}
+                {/* "tabIndex = -1" removes an element from the default keyboard Tab navigation order while still allowing it to receive focus programmatically via JavaScript (using .focus()) or by clicking on it. */}
                 {section.links.map((link) => (
                   <li key={link.name}>
 
                     <Link
                       to={link.path}
-                      className="text-sm text-slate-500
-                      hover:text-blue-600 transition-colors duration-200"
+                      className={`text-sm transition-colors duration-200 ${
+                        link.isDisabled
+                          ? "cursor-not-allowed text-slate-400"
+                          : "text-slate-600 hover:text-black"
+                      }`}
+                      aria-disabled={link.isDisabled}
+                      tabIndex={link.isDisabled ? -1 : undefined}
+                      onClick={(e) => {
+                        if (link.isDisabled) e.preventDefault();
+                      }}
                     >
                       {link.name}
                     </Link>
-
                   </li>
                 ))}
-
               </ul>
-
             </div>
           ))}
-
         </div>
 
         {/* Bottom Footer */}
@@ -137,7 +133,7 @@ function Footer() {
         flex flex-col sm:flex-row items-center justify-between gap-4">
 
           <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} JobTrack. All rights reserved.
+            © {new Date().getFullYear()} jobTracker. All rights reserved.
           </p>
 
           <p className="text-sm text-slate-500">
@@ -152,3 +148,7 @@ function Footer() {
 }
 
 export default Footer;
+
+{/*
+  1. leading-7 : set line height to 1.75rem (28px)
+  */}

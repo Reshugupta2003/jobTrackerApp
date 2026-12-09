@@ -5,13 +5,14 @@ import store from './store/store.js'
 import './index.css'
 import App from './App.jsx'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import { Login, Signup, PreLogin, PageNotFound} from './pages/index.js'
+import { Login, Signup, PreLogin, PageNotFound, Feedback} from './pages/index.js'
 
 const router = createBrowserRouter([
   {
     path : "/",
     element : <App/>,
     children : [
+      
     ]
   },
   {
@@ -29,6 +30,10 @@ const router = createBrowserRouter([
   {
     path : "*",
     element : <PageNotFound/>
+  },
+  {
+    path: "feedback",
+    element: <Feedback/>
   }
 ])
 createRoot(document.getElementById('root')).render(
