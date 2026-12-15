@@ -1,6 +1,6 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
-const User = require("../models/Usermodel");
+const User = require("../models/user.model");
 const jwt = require("jsonwebtoken");
 
 const protect = require("../middleware/authMiddleware");
@@ -62,9 +62,9 @@ router.post("/login", async(req,res)=>{
 });
 
 
-router.get("/profile", protect, async (req, res) => {
-  res.status(200).json({ message: "You are authorized", user: req.user });
-});
+// router.get("/profile", protect, async (req, res) => {
+//   res.status(200).json({ message: "You are authorized", user: req.user });
+// });
 
 
 module.exports = router;
