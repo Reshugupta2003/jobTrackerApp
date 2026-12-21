@@ -6,6 +6,7 @@ dotenv.config({
   path: "./.env"
 })
 
+// DB Connection
 connectDB()
 .then(() => {
   app.on("error", (err) => {
@@ -19,3 +20,5 @@ connectDB()
 .catch((err) => {
   console.log("MongoDB connection failed : ", err);
 })
+
+// DB connection & config .env file establish before server start-up
