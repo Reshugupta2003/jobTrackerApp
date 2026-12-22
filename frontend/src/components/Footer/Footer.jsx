@@ -23,9 +23,9 @@ function Footer() {
     {
       title: "Company",
       links: [
-        { name: "About us", path: "/about", isDisabled: true },
+        { name: "About us", path: "/AboutUs", isDisabled: false},
         { name: "Contact", path: "/contact", isDisabled: true },
-        { name: "Feedback & Issue Reporting", path: "/feedback" },
+        { name: "Feedback & Issue Reporting", path: "/feedback", isDisabled: false},
       ],
     },
     {
