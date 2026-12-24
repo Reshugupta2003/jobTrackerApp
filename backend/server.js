@@ -21,4 +21,10 @@ connectDB()
   console.log("MongoDB connection failed : ", err);
 })
 
-// DB connection & config .env file establish before server start-up
+{/*
+1. Data Flow: First env configure with system then establish DB connection, now main process start - Frontend
+              send the request object, "app = express()" - it enhanch this request and create new object in 
+              app variable, After it Application level middleware(express.static, cookiesParse etc) run and 
+              modify more to app object, After it on specific URL and run some route specific middleware then
+              it run actul Business loginc(controller) and send res.status.json to frontend. 
+*/}

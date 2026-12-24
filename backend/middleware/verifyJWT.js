@@ -1,27 +1,7 @@
-// const jwt = require("jsonwebtoken");
 import jwt from "jsonwebtoken";
 import {ApiError} from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import {User} from "../user.model.js";
-
-
-// export const verifyJWT = (req, res, next) => {
-//   const authHeader = req.headers.authorization;
-
-//   if (!authHeader || !authHeader.startsWith("Bearer ")) {
-//     return res.status(401).json({ message: "No token, access denied" });
-//   }
-
-//   const token = authHeader.split(" ")[1];
-
-//   try {
-//     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-//     req.user = decoded;
-//     next();
-//   } catch (err) {
-//     res.status(401).json({ message: "Invalid token" });
-//   }
-// };
 
 export const verifyJWT = asyncHandler(async (req, __dirname, next) => {
 

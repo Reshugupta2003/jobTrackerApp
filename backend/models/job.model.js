@@ -26,3 +26,16 @@ const jobSchema = new Schema(
 jobSchema.index({ userId: 1, applicationStatus: 1, createdAt: -1 });
 
 export const Job = mongoose.model("Job", jobSchema);
+
+
+{/* 
+// Best Practice 
+
+ const page = 1;
+ const limit = 10;
+
+ const jobs = await Job.find({ user: userId })
+    .skip((page - 1) * limit)
+    .limit(limit);
+
+*/}
